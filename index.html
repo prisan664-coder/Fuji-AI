@@ -15,6 +15,9 @@
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 
+    <!-- ★ Media Embed Library -->
+    <script src="media-embed.js"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -124,6 +127,18 @@
                 display: flex;
             }
         }
+
+        /* ★ Media preview ใน modal */
+        .media-preview-box .media-youtube,
+        .media-preview-box .media-tiktok,
+        .media-preview-box .media-facebook,
+        .media-preview-box .media-instagram,
+        .media-preview-box .media-image,
+        .media-preview-box .media-video,
+        .media-preview-box .media-gdrive,
+        .media-preview-box .media-link {
+            margin: 0 !important;
+        }
     </style>
 </head>
 
@@ -145,7 +160,7 @@
                     class="font-extrabold text-base sm:text-lg text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-teal-200 to-indigo-300 leading-tight">
                     Fuji Admin Control Panel
                 </h1>
-                <p class="text-[11px] text-slate-400">ລະບົບຈັດການຂໍ້ມູນ ແລະ ສອນ AI v3.0</p>
+                <p class="text-[11px] text-slate-400">ລະບົບຈັດການຂໍ້ມູນ ແລະ ສອນ AI v3.1</p>
             </div>
         </div>
         <div class="flex items-center space-x-3">
@@ -212,14 +227,13 @@
                         class="bg-pink-950 text-pink-300 border border-pink-800 text-[11px] px-2 py-0.5 rounded-full font-mono">0</span>
                 </button>
 
-                <a href="fuji-admin.html" id="tab-btn-feedback"
+                <a href="fuji-admin-chat.html"
                     class="tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/50 transition text-sm">
                     <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-comments text-pink-400 w-5"></i>
+                        <i class="fa-solid fa-headset text-amber-400 w-5"></i>
                         <span>ລະບົບຕອບກັບລູກຄ້າ</span>
                     </div>
-                    <span id="badge-feedback-count"
-                        class="bg-pink-950 text-pink-300 border border-pink-800 text-[11px] px-2 py-0.5 rounded-full font-mono">0</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 text-[10px]"></i>
                 </a>
 
             </div>
@@ -229,7 +243,7 @@
                         class="fa-solid fa-store"></i> ຮ້ານ Fuji Repair</div>
                 <p class="text-[11px] text-slate-400 leading-relaxed mb-2">ຮ້ານແປງໂທລະສັບຟູຈິ ບໍລິການແປງທຸກອາການ.</p>
                 <div class="text-[10px] text-slate-500 font-mono">/faqs /photo_inbox /unanswered_queries
-                    /developer_feedback</div>
+                    /developer_feedback /media_library</div>
             </div>
         </aside>
 
@@ -244,11 +258,12 @@
                     <div class="relative z-10">
                         <span
                             class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Fuji
-                            AI Smart Engine v3.0</span>
+                            AI Smart Engine v3.1</span>
                         <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3 mb-2">ຍິນດີຕ້ອນຮັບສູ່ ແຜງຄວບຄຸມ 🛠️
                         </h2>
                         <p class="text-slate-300 text-sm max-w-2xl leading-relaxed">
-                            ຈັດການ FAQ, ຮັບຮູບຈາກລູກຄ້າ, ຕອບຄຳຖາມທີ່ AI ຕອບບໍ່ໄດ້, ແລະ ສອນ AI ໃຫ້ເກັ່ງຂຶ້ນແບບ Real-time
+                            ຈັດການ FAQ (ພ້ອມແນບລິ້ງຮູບ/ວິດີໂອ), ຮັບຮູບຈາກລູກຄ້າ, ຕອບຄຳຖາມທີ່ AI ຕອບບໍ່ໄດ້, ແລະ ສອນ AI
+                            ໃຫ້ເກັ່ງຂຶ້ນແບບ Real-time
                         </p>
                     </div>
                 </div>
@@ -384,7 +399,7 @@
                 </div>
             </div>
 
-            <!-- TAB 2: PHOTOS (NEW) -->
+            <!-- TAB 2: PHOTOS -->
             <div id="view-photos" class="hidden space-y-6">
                 <div
                     class="glass-card p-5 rounded-3xl border border-emerald-500/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
@@ -423,7 +438,7 @@
                         <h2 class="text-xl font-bold text-white flex items-center gap-2">
                             <i class="fa-solid fa-clipboard-question text-cyan-400"></i> ຈັດການ FAQ
                         </h2>
-                        <p class="text-xs text-slate-400 mt-0.5">ເລືອກສະແດງ/ບໍ່ສະແດງ ຄຳຖາມໃນແອັບ</p>
+                        <p class="text-xs text-slate-400 mt-0.5">ເລືອກສະແດງ/ບໍ່ສະແດງ • ແນບລິ້ງຮູບ/ວິດີໂອໄດ້</p>
                     </div>
                     <div class="flex items-center gap-2 w-full sm:w-auto">
                         <button onclick="exportCSV()" title="Export CSV"
@@ -470,7 +485,7 @@
                 </div>
             </div>
 
-            <!-- TAB 4: UNANSWERED QUERIES -->
+            <!-- TAB 4: UNANSWERED -->
             <div id="view-unanswered" class="hidden space-y-6">
                 <div
                     class="glass-card p-5 rounded-3xl border border-amber-500/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
@@ -535,7 +550,7 @@
         </main>
     </div>
 
-    <!-- Modal: Add/Edit/Convert FAQ -->
+    <!-- ===== Modal: Add/Edit/Convert FAQ ===== -->
     <div id="faq-modal"
         class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
         <div class="glass-card w-full max-w-lg rounded-3xl border border-cyan-500/30 overflow-hidden shadow-2xl">
@@ -548,7 +563,7 @@
                 </button>
             </div>
 
-            <form id="faq-form" onsubmit="handleFAQSubmit(event)" class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+            <form id="faq-form" onsubmit="handleFAQSubmit(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
                 <input type="hidden" id="form-faq-id">
                 <input type="hidden" id="form-faq-source-query-id">
 
@@ -579,9 +594,29 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">ຄຳຕອບ (HTML ได้)</label>
-                    <textarea id="form-faq-answer" rows="5" required
+                    <textarea id="form-faq-answer" rows="4" required
                         placeholder="ເຊັ່ນ: 📱 ປ່ຽນໜ້າຈໍ iPhone 13 ລາຄາ 950,000 ກີບ..."
                         class="w-full bg-slate-900 text-xs text-slate-100 rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-cyan-400"></textarea>
+                </div>
+
+                <!-- ★★★ ช่องใหม่: แนบลิงก์รูป/วิดีโอ ★★★ -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">
+                        🔗 ແນບລິ້ງຮູບ / ວິດີໂອ <span class="text-slate-500 font-normal">(ບໍ່ບັງຄັບ)</span>
+                    </label>
+                    <input type="url" id="form-faq-media-url" oninput="previewMediaUrl()"
+                        placeholder="https://youtu.be/... , https://tiktok.com/... , https://...jpg"
+                        class="w-full bg-slate-900 text-xs text-slate-100 rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-cyan-400">
+                    <p class="text-[10px] text-slate-500 mt-1">
+                        <i class="fa-solid fa-circle-info mr-1"></i>
+                        ຮອງຮັບ: YouTube, TikTok, Facebook, Instagram, Google Drive, Imgur, ຮູບ/ວິດີໂອກົງ
+                    </p>
+                    <div id="media-preview-container"
+                        class="hidden mt-2 p-2 rounded-xl bg-slate-950 border border-slate-700 media-preview-box">
+                        <p class="text-[10px] text-slate-400 mb-1.5"><i class="fa-solid fa-eye mr-1"></i>
+                            ຕົວຢ່າງການສະແດງ:</p>
+                        <div id="media-preview-content"></div>
+                    </div>
                 </div>
 
                 <label
@@ -676,13 +711,6 @@
                     gain.gain.setValueAtTime(0.1, ctx.currentTime);
                     gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
                     osc.start(); osc.stop(ctx.currentTime + 0.15);
-                } else if (type === 'whatsapp') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(800, ctx.currentTime);
-                    osc.frequency.setValueAtTime(1000, ctx.currentTime + 0.06);
-                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
-                    osc.start(); osc.stop(ctx.currentTime + 0.15);
                 }
             } catch (e) { }
         }
@@ -704,6 +732,8 @@
                             isPinned: d.isPinned === true,
                             usageCount: d.usageCount || 0,
                             createdAt: d.createdAt || 0,
+                            mediaUrl: d.mediaUrl || '',      // ★ ใหม่
+                            mediaType: d.mediaType || '',    // ★ ใหม่
                         });
                     });
                     rawFAQs.sort((a, b) => {
@@ -750,7 +780,6 @@
             renderOverviewPending();
         });
 
-        // ===== PHOTOS LISTENER =====
         const photosRef = ref(db, 'photo_inbox');
         onValue(photosRef, (snapshot) => {
             const data = snapshot.val() || {};
@@ -843,7 +872,7 @@
                             <span class="text-emerald-400"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(p.whatsapp || '-')}</span>
                         </div>
                         <div class="pt-2 border-t border-slate-800 flex gap-1.5">
-                            <a href="${buildWhatsAppLink(p)}" target="_blank" onclick="playSound('whatsapp')"
+                            <a href="${buildWhatsAppLink(p)}" target="_blank" onclick="playSound('success')"
                                class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-[11px] font-bold py-2 rounded-lg text-center shadow-md flex items-center justify-center gap-1.5 active:scale-95">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> ທັກ WhatsApp
                             </a>
@@ -879,7 +908,7 @@
                 <div class="relative max-w-4xl w-full">
                     <img src="${p.fullBase64 || p.thumbnailBase64}" class="w-full h-auto rounded-lg shadow-2xl max-h-[85vh] object-contain">
                     <div class="absolute top-3 right-3 flex gap-2">
-                        <a href="${buildWhatsAppLink(p)}" target="_blank" onclick="playSound('whatsapp')"
+                        <a href="${buildWhatsAppLink(p)}" target="_blank" onclick="playSound('success')"
                            class="bg-emerald-500 hover:bg-emerald-400 text-white px-3 py-2 rounded-lg backdrop-blur flex items-center gap-1.5 text-xs font-bold active:scale-95">
                             <i class="fa-brands fa-whatsapp"></i> ທັກ
                         </a>
@@ -957,6 +986,7 @@
                 const isPinned = faq.isPinned;
                 const usage = faq.usageCount || 0;
                 const cardClass = isPinned ? 'border-amber-500/50 bg-amber-950/10' : 'border-slate-800/80';
+                const hasMedia = !!faq.mediaUrl;
                 return `
                 <div class="glass-card p-4 rounded-2xl border ${cardClass} hover:border-cyan-500/40 transition flex flex-col justify-between space-y-3 faq-card-enter">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -964,6 +994,7 @@
                             <i class="fa-solid fa-tag text-[9px] mr-1"></i>${escapeHtml(faq.category)}
                         </span>
                         <div class="flex items-center gap-1.5">
+                            ${hasMedia ? '<span class="text-[9px] bg-emerald-950 text-emerald-300 border border-emerald-700 px-2 py-0.5 rounded-full font-bold"><i class="fa-solid fa-photo-film mr-1"></i>ມີມີເດຍ</span>' : ''}
                             ${isPinned
                         ? '<span class="text-[9px] bg-amber-950 text-amber-300 border border-amber-700 px-2 py-0.5 rounded-full font-bold"><i class="fa-solid fa-star mr-1"></i>ສະແດງ Chip</span>'
                         : '<span class="text-[9px] bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 rounded-full font-bold"><i class="fa-solid fa-eye-slash mr-1"></i>ຊ່ອນ Chip</span>'}
@@ -973,6 +1004,12 @@
                     <div>
                         <h4 class="font-bold text-slate-100 text-xs sm:text-sm mb-2 leading-snug">❓ ${escapeHtml(faq.question)}</h4>
                         <div class="text-xs text-slate-300 bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 leading-relaxed max-h-32 overflow-y-auto">💡 ${faq.answer}</div>
+                        ${hasMedia ? `
+                            <div class="mt-2 p-2 rounded-xl bg-slate-950 border border-cyan-500/30 media-preview-box">
+                                <p class="text-[9px] text-cyan-400 mb-1"><i class="fa-solid fa-link mr-1"></i> ມີເດຍ:</p>
+                                <p class="text-[10px] text-slate-500 truncate font-mono">${escapeHtml(faq.mediaUrl)}</p>
+                            </div>
+                        ` : ''}
                     </div>
                     <div class="flex items-center justify-between pt-2 border-t border-slate-800/60">
                         <button onclick="togglePinned('${faq.id}')" class="px-3 py-1.5 rounded-lg text-[10px] font-medium border transition ${isPinned ? 'bg-amber-950/60 text-amber-300 border-amber-700/60 hover:bg-amber-900/80' : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-amber-400'}">
@@ -1001,7 +1038,7 @@
                     <span class="text-lg shrink-0">${medals[i]}</span>
                     <div class="flex-1 min-w-0">
                         <p class="text-xs text-slate-200 truncate font-medium">${escapeHtml(faq.question)}</p>
-                        <p class="text-[10px] text-slate-500 mt-0.5"><i class="fa-solid fa-tag"></i> ${escapeHtml(faq.category)}</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5"><i class="fa-solid fa-tag"></i> ${escapeHtml(faq.category)}${faq.mediaUrl ? ' · <i class="fa-solid fa-photo-film text-emerald-400"></i>' : ''}</p>
                     </div>
                     <span class="text-xs text-orange-400 font-bold shrink-0"><i class="fa-solid fa-fire"></i> ${faq.usageCount || 0}</span>
                 </div>`;
@@ -1158,6 +1195,35 @@
                 </div>`).join('');
         }
 
+        // ===== ★ MEDIA PREVIEW ใน MODAL =====
+        window.previewMediaUrl = function () {
+            const url = document.getElementById('form-faq-media-url').value.trim();
+            const container = document.getElementById('media-preview-container');
+            const content = document.getElementById('media-preview-content');
+
+            if (!url) {
+                container.classList.add('hidden');
+                content.innerHTML = '';
+                return;
+            }
+
+            if (!window.MediaEmbed) {
+                container.classList.add('hidden');
+                return;
+            }
+
+            if (!window.MediaEmbed.isDomainAllowed(url)) {
+                container.classList.remove('hidden');
+                content.innerHTML = `<div class="text-rose-400 text-[11px] p-2 rounded-lg bg-rose-950/40 border border-rose-500/40">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> ລິ້ງນີ້ບໍ່ຢູ່ໃນ whitelist — ຈະບໍ່ສາມາດສະແດງເປັນຮູບ/ວິດີໂອ
+                </div>`;
+                return;
+            }
+
+            container.classList.remove('hidden');
+            content.innerHTML = window.MediaEmbed.buildEmbed(url);
+        };
+
         // ===== FAQ ACTIONS =====
         window.openAddFAQModal = function () {
             document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-cyan-400"></i> ເພີ່ມ FAQ ໃໝ່';
@@ -1165,9 +1231,12 @@
             document.getElementById('form-faq-source-query-id').value = '';
             document.getElementById('form-faq-question').value = '';
             document.getElementById('form-faq-answer').value = '';
+            document.getElementById('form-faq-media-url').value = '';     // ★ ใหม่
             document.getElementById('form-faq-category').value = 'ປ່ຽນໜ້າຈໍ';
             document.getElementById('form-faq-show-chip').checked = false;
             document.getElementById('convert-info').classList.add('hidden');
+            document.getElementById('media-preview-container').classList.add('hidden');
+            document.getElementById('media-preview-content').innerHTML = '';
             document.getElementById('faq-modal').classList.remove('hidden');
         };
 
@@ -1179,9 +1248,11 @@
             document.getElementById('form-faq-source-query-id').value = '';
             document.getElementById('form-faq-question').value = faq.question;
             document.getElementById('form-faq-answer').value = faq.answer;
+            document.getElementById('form-faq-media-url').value = faq.mediaUrl || '';   // ★ ใหม่
             document.getElementById('form-faq-category').value = faq.category || 'ປ່ຽນໜ້າຈໍ';
             document.getElementById('form-faq-show-chip').checked = faq.isPinned;
             document.getElementById('convert-info').classList.add('hidden');
+            previewMediaUrl();  // ★ แสดง preview ถ้ามี
             document.getElementById('faq-modal').classList.remove('hidden');
         };
 
@@ -1193,6 +1264,7 @@
             document.getElementById('form-faq-id').value = '';
             document.getElementById('form-faq-source-query-id').value = queryId;
             document.getElementById('form-faq-question').value = q.query;
+            document.getElementById('form-faq-media-url').value = '';   // ★ ใหม่
             document.getElementById('form-faq-show-chip').checked = true;
             document.getElementById('convert-info').classList.remove('hidden');
 
@@ -1210,6 +1282,8 @@
                 document.getElementById('form-faq-answer').value = '';
             }
 
+            document.getElementById('media-preview-container').classList.add('hidden');
+            document.getElementById('media-preview-content').innerHTML = '';
             document.getElementById('faq-modal').classList.remove('hidden');
         };
 
@@ -1225,18 +1299,39 @@
             const question = document.getElementById('form-faq-question').value.trim();
             const answer = document.getElementById('form-faq-answer').value.trim();
             const isPinned = document.getElementById('form-faq-show-chip').checked;
+            const mediaUrl = document.getElementById('form-faq-media-url').value.trim();  // ★ ใหม่
 
             if (!question || !answer) return;
 
+            // ★ ตรวจ whitelist
+            let mediaType = '';
+            if (mediaUrl) {
+                if (!window.MediaEmbed) {
+                    showToast('⚠️ media-embed.js ຍັງບໍ່ໂຫຼດ', 'error');
+                    return;
+                }
+                if (!window.MediaEmbed.isDomainAllowed(mediaUrl)) {
+                    if (!confirm(`⚠️ ລິ້ງນີ້ບໍ່ຢູ່ໃນ whitelist:\n${mediaUrl}\n\nຕ້ອງການບັນທຶກຢູ່ບໍ? (ຈະບໍ່ສະແດງເປັນ embed)`)) return;
+                } else {
+                    mediaType = window.MediaEmbed.detectMediaType(mediaUrl);
+                }
+            }
+
             try {
+                const payload = {
+                    category, question, answer, isPinned,
+                    mediaUrl: mediaUrl || null,
+                    mediaType: mediaType || null,
+                };
+
                 if (id) {
-                    await update(ref(db, `faqs/${id}`), {category, question, answer, isPinned});
-                    showToast(isPinned ? "ແກ້ໄຂສຳເລັດ! ⭐" : "ແກ້ໄຂສຳເລັດ!");
+                    await update(ref(db, `faqs/${id}`), payload);
+                    showToast(mediaUrl ? "ແກ້ໄຂສຳເລັດ! (ມີມີເດຍ) ⭐" : "ແກ້ໄຂສຳເລັດ!");
                 } else {
                     const newRef = push(ref(db, 'faqs'));
                     const newFaqId = newRef.key;
                     await set(newRef, {
-                        category, question, answer, isPinned,
+                        ...payload,
                         isHidden: false,
                         usageCount: 0,
                         createdAt: Date.now(),
@@ -1251,7 +1346,7 @@
                         });
                         showToast("✅ ແປງເປັນ FAQ ສຳເລັດ! AI ຮຽນຮູ້ແລ້ວ 🎉");
                     } else {
-                        showToast(isPinned ? "ເພີ່ມສຳເລັດ! ⭐" : "ເພີ່ມສຳເລັດ!");
+                        showToast(mediaUrl ? "ເພີ່ມສຳເລັດ! (ມີມີເດຍ) ⭐" : "ເພີ່ມສຳເລັດ!");
                     }
                 }
                 playSound('success');
@@ -1269,7 +1364,7 @@
                 await update(ref(db, `faqs/${id}`), {isPinned: !faq.isPinned});
                 playSound('success');
                 showToast(faq.isPinned ? "🙈 ຊ່ອນ chip ແລ້ວ" : "⭐ ສະແດງ chip ແລ້ວ");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.deleteFAQ = async function (id) {
@@ -1278,7 +1373,7 @@
                 await remove(ref(db, `faqs/${id}`));
                 playSound('delete');
                 showToast("ລົບສຳເລັດ");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.deleteFeedback = async function (id) {
@@ -1286,7 +1381,7 @@
                 await remove(ref(db, `developer_feedback/${id}`));
                 playSound('delete');
                 showToast("ລົບສຳເລັດ");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.clearAllFeedback = async function () {
@@ -1295,7 +1390,7 @@
                 await remove(ref(db, 'developer_feedback'));
                 playSound('delete');
                 showToast("ລົບທັງໝົດສຳເລັດ");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         // ===== UNANSWERED ACTIONS =====
@@ -1306,7 +1401,7 @@
                     ignoredAt: new Date().toISOString(),
                 });
                 showToast("ຕັ້ງເປັນ 'ບໍ່ສົນໃຈ' ແລ້ວ");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.restoreQuery = async function (id) {
@@ -1318,7 +1413,7 @@
                     resolvedAt: null,
                 });
                 showToast("ຄືນສະຖານະ 'ລໍຖ້າ' ແລ້ວ");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.deleteQuery = async function (id) {
@@ -1327,19 +1422,19 @@
                 await remove(ref(db, `unanswered_queries/${id}`));
                 playSound('delete');
                 showToast("ລົບສຳເລັດ");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.clearResolvedQueries = async function () {
             const resolved = rawUnanswered.filter(q => q.status === 'resolved');
-            if (resolved.length === 0) return showToast("ບໍ່ມີທີ່ແກ້ໄຂແລ້ວ", "error");
+            if (resolved.length === 0) return showToast("ບໍ່ມີທີ່ແກ້ໄຂແລ້ວ", 'error');
             if (!confirm(`ລຶບ ${resolved.length} ຄຳຖາມທີ່ແກ້ໄຂແລ້ວ?`)) return;
             try {
                 for (const q of resolved) {
                     await remove(ref(db, `unanswered_queries/${q.id}`));
                 }
                 showToast(`ລຶບ ${resolved.length} ລາຍການແລ້ວ`);
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.viewResolvedFAQ = function (faqId) {
@@ -1366,8 +1461,8 @@
 
         // ===== CSV / SEED =====
         window.exportCSV = function () {
-            if (rawFAQs.length === 0) return showToast("ບໍ່ມີຂໍ້ມູນ", "error");
-            const headers = ['question', 'answer', 'category', 'isPinned', 'usageCount'];
+            if (rawFAQs.length === 0) return showToast("ບໍ່ມີຂໍ້ມູນ", 'error');
+            const headers = ['question', 'answer', 'category', 'isPinned', 'usageCount', 'mediaUrl'];
             const rows = rawFAQs.map(f => headers.map(h => `"${String(f[h] ?? '').replace(/"/g, '""')}"`).join(','));
             const csv = [headers.join(','), ...rows].join('\n');
             const blob = new Blob(['\uFEFF' + csv], {type: 'text/csv;charset=utf-8'});
@@ -1396,7 +1491,7 @@
                 }
                 playSound('success');
                 showToast("Seed ສຳເລັດ!");
-            } catch (e) {showToast("ຜິດພາດ", "error");}
+            } catch (e) {showToast("ຜິດພາດ", 'error');}
         };
 
         window.filterFAQs = renderFAQs;
@@ -1409,7 +1504,6 @@
                 if (t === tabName) {view.classList.remove('hidden'); btn.classList.add('active');}
                 else {view.classList.add('hidden'); btn.classList.remove('active');}
             });
-            // ปิด sidebar บน mobile
             if (window.innerWidth < 768) {
                 document.getElementById('sidebar').classList.add('hidden');
                 document.getElementById('sidebar').classList.remove('flex');
